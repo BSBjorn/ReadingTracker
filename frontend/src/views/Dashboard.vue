@@ -98,10 +98,11 @@
                             }}</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <div class="bg-blue-100 rounded-full px-4 py-1">
-                                <span class="text-blue-700 font-semibold"
-                                    >{{ genre.count }} books</span
-                                >
+                            <div
+                                class="bg-blue-100 text-blue-700 rounded-full px-4 py-1 grow"
+                            >
+                                <span class="number">{{ genre.count }} </span>
+                                books
                             </div>
                         </div>
                     </div>
