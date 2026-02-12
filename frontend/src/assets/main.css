@@ -1,6 +1,29 @@
 @import "tailwindcss";
 
+/* Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap");
+
 @theme {
-  --color-primary: #42b983;
-  --color-primary-hover: #359268;
+    --color-primary: #42b983;
+    --color-primary-hover: #359268;
+    --shadow-glow: 0 0 50px -4px rgba(0, 0, 0, 0.3);
+    --shadow-soft: 0 4px 10px -5px rgba(0, 0, 0, 0.1);
+    --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+    --font-mono: "Source Code Pro", monospace;
+}
+.button {
+    @apply font-medium rounded-lg px-4 py-2 transition-colors duration-300;
+    &.primary {
+        @apply bg-primary text-white hover:bg-primary-hover;
+    }
+    &.secondary {
+        @apply bg-gray-200 text-gray-800 hover:bg-gray-300;
+    }
+}
+
+.card {
+    @apply bg-white rounded-lg shadow-soft p-6;
+}
+.number {
+    @apply font-medium font-mono;
 }

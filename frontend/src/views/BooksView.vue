@@ -21,10 +21,7 @@
             {{ error }}
         </div>
 
-        <div
-            v-else-if="books.length === 0"
-            class="bg-white rounded-lg shadow p-12 text-center"
-        >
+        <div v-else-if="books.length === 0" class="card p-12 text-center">
             <p class="text-gray-600 text-lg mb-6">
                 No books yet. Start building your library!
             </p>
@@ -43,7 +40,7 @@
             <div
                 v-for="book in books"
                 :key="book.id"
-                class="bg-white rounded-lg shadow overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lg"
+                class="card !p-0 overflow-hidden transition-all hover:-translate-y-1 hover:shadow-xl"
             >
                 <img
                     v-if="book.cover_url"

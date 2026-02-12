@@ -5,7 +5,7 @@
         </h1>
 
         <!-- Search Section (only show in add mode) -->
-        <div v-if="!isEditMode" class="bg-white rounded-lg shadow p-8 mb-8">
+        <div v-if="!isEditMode" class="card p-8 mb-8">
             <h2 class="text-2xl font-semibold text-gray-800 mb-4">
                 Search Google Books
             </h2>
@@ -118,7 +118,7 @@
         </div>
 
         <!-- Manual Entry Form -->
-        <div class="bg-white rounded-lg shadow p-8 max-w-2xl">
+        <div class="card p-8 max-w-2xl">
             <h2 class="text-2xl font-semibold text-gray-800 mb-6">
                 {{ isEditMode ? "Edit Book Details" : "Add Manually" }}
             </h2>
