@@ -1,11 +1,15 @@
 <template>
     <div class="py-8">
-        <div class="flex justify-between items-center mb-8">
-            <h1 class="text-4xl font-bold text-gray-800">📖 My Books</h1>
-            <router-link
-                to="/add-book"
-                class="bg-primary hover:bg-primary-hover text-white px-6 py-2 rounded transition-colors"
-            >
+        <div class="flex justify-between items-start mb-8">
+            <div>
+                <h1 class="text-4xl font-semibold text-gray-800 mb-2">
+                    My Books
+                </h1>
+                <p class="text-gray-600">
+                    Your personal library ({{ books.length }} books)
+                </p>
+            </div>
+            <router-link to="/add-book" class="button primary">
                 ➕ Add Book
             </router-link>
         </div>

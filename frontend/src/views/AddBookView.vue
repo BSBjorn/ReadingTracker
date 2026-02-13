@@ -1,14 +1,26 @@
 <template>
     <div class="py-8">
-        <h1 class="text-4xl font-bold text-gray-800 mb-8">
+        <h1 class="text-4xl font-semibold text-gray-800 mb-2">
             {{ isEditMode ? "✏️ Edit Book" : "➕ Add New Book" }}
         </h1>
+        <p class="text-gray-600 mb-8">
+            {{
+                isEditMode
+                    ? "Update your book details"
+                    : "Search, scan, or manually add a book to your library"
+            }}
+        </p>
 
         <!-- Search Section (only show in add mode) -->
         <div v-if="!isEditMode" class="card p-8 mb-8">
             <h2 class="text-2xl font-semibold text-gray-800 mb-4">
-                Search Google Books
+                Find Your Book
             </h2>
+
+            <!-- Barcode Scanner -->
+            <div class="mb-6">
+                <BarcodeScanner @scanned="onBarcodeScanned" />
+            </div>
 
             <!-- ISBN Detection Badge -->
             <div
@@ -279,6 +291,7 @@ import { ref, reactive, computed, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { bookApi } from "../services/api";
 import { isISBN, cleanISBN } from "../utils/isbn";
+import BarcodeScanner from "../components/BarcodeScanner.vue";
 
 const router = useRouter();
 const route = useRoute();
@@ -400,6 +413,12 @@ const selectBook = (selectedBook) => {
 
     // Scroll to form
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+};
+
+const onBarcodeScanned = (isbn) => {
+    // Set the search query to the scanned ISBN and trigger search
+    searchQuery.value = isbn;
+    searchBooks();
 };
 
 const handleSubmit = async () => {
