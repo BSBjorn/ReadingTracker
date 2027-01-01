@@ -68,6 +68,10 @@ expect_status 200 "Login user A"
 LOGIN_TOKEN=$(echo "$BODY" | jq -r '.token')
 [ -n "$LOGIN_TOKEN" ] && [ "$LOGIN_TOKEN" != "null" ] || fail "No token returned on login"
 
+# --- Login with padded/upper-cased email is normalized (200) ---
+http POST "$API_URL/auth/login" "{\"email\":\"  ${EMAIL_A^^}  \",\"password\":\"$PASSWORD\"}"
+expect_status 200 "Login user A with padded upper-cased email"
+
 # --- Unauthenticated GET /books is 401 ---
 http GET "$API_URL/books"
 expect_status 401 "Unauthenticated GET /books rejected"

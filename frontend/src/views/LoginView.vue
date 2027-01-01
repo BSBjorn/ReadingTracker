@@ -72,9 +72,10 @@
 
 <script setup>
 import { ref } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "../stores/auth";
 
+const route = useRoute();
 const router = useRouter();
 const auth = useAuthStore();
 
@@ -89,7 +90,12 @@ const handleLogin = async () => {
 
     try {
         await auth.login(email.value, password.value);
-        router.push("/");
+        const redirect = route.query.redirect;
+        if (typeof redirect === "string" && redirect.startsWith("/") && !redirect.startsWith("//")) {
+            router.push(redirect);
+        } else {
+            router.push({ name: "dashboard" });
+        }
     } catch (err) {
         error.value =
             err.response?.data?.error ||

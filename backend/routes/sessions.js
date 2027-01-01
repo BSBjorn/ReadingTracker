@@ -89,6 +89,9 @@ router.post('/', async (req, res) => {
 
     res.status(201).json(result.rows[0]);
   } catch (error) {
+    if (error.code === '23505') {
+      return res.status(409).json({ error: 'This book already has an active reading session' });
+    }
     console.error('Error creating session:', error);
     res.status(500).json({ error: 'Failed to create session' });
   }
@@ -172,6 +175,9 @@ router.put('/:id', async (req, res) => {
 
     res.json(result.rows[0]);
   } catch (error) {
+    if (error.code === '23505') {
+      return res.status(409).json({ error: 'This book already has an active reading session' });
+    }
     console.error('Error updating session:', error);
     res.status(500).json({ error: 'Failed to update session' });
   }
