@@ -180,19 +180,34 @@ podman-compose up -d         # Ports 5433, 3001, 8080
 
 **Books Table:**
 - Core fields: id, title, author, pages, genres (array), isbn
-- Tracking: start_date, end_date
 - Metadata: cover_url, source, created_at
+- Reading history lives in `reading_sessions` (book_id, user_id, start_date, finish_date, status, current_page) — one book can have multiple sessions (re-reads)
 
 ## 🔌 API Endpoints
 
+All `/api/books/*`, `/api/sessions/*` and `/api/stats/*` endpoints require a JWT: send `Authorization: Bearer <token>`.
+
+### Auth
+- `POST /api/auth/register` - Create account `{ email, password }` → `{ token, user }`
+- `POST /api/auth/login` - Log in `{ email, password }` → `{ token, user }`
+- `GET /api/auth/me` - Current user (requires auth)
+
 ### Books
-- `GET /api/books` - Get all books
-- `GET /api/books/:id` - Get single book
+- `GET /api/books` - Get all books for the current user
+- `GET /api/books/:id` - Get single book (includes `sessions` array)
 - `GET /api/books/search?q=query` - Search Google Books
 - `GET /api/books/isbn/:isbn` - Search by ISBN
 - `POST /api/books` - Create book
 - `PUT /api/books/:id` - Update book
 - `DELETE /api/books/:id` - Delete book
+
+### Reading Sessions
+- `GET /api/sessions` - All sessions for the current user
+- `GET /api/sessions/book/:bookId` - Sessions for one book
+- `POST /api/sessions` - Start a session `{ book_id, start_date? }` (409 if the book already has an active session)
+- `PUT /api/sessions/:id` - Update `{ start_date, finish_date, status, current_page }`
+- `PATCH /api/sessions/:id/progress` - Update progress `{ current_page }`
+- `DELETE /api/sessions/:id` - Delete a session
 
 ### Statistics
 - `GET /api/stats/dashboard` - Dashboard overview (total books, currently reading, pages read, etc.)
@@ -212,7 +227,10 @@ DB_USER=reading_user
 DB_PASSWORD=reading_pass
 CORS_ORIGIN=http://localhost:5173
 GOOGLE_BOOKS_API_KEY=          # Optional
+JWT_SECRET=                    # Required in production; generate with: openssl rand -hex 32
 ```
+
+In production (`NODE_ENV=production`) the backend refuses to start unless `JWT_SECRET` is set to a real value (the development fallback and placeholder are rejected).
 
 ### Frontend Environment Variables (`.env`)
 ```env
