@@ -1,5 +1,19 @@
 # Database Migrations Guide
 
+## Automatic Migrations (backend)
+
+The backend runs all `backend/migrations/*.sql` files in filename order on every
+start, each inside its own transaction (`backend/utils/migrate.js`). There is no
+tracking table — **every file must be idempotent** and runs on every boot.
+
+- `000_legacy_upgrade.sql` upgrades legacy single-user databases: it creates the
+  `users` table, adds `books.user_id` and `reading_sessions.user_id`/`current_page`,
+  backfills one reading session per book that has legacy `start_date`/`end_date`,
+  then drops those legacy columns. All legacy rows are assigned to the single
+  existing user (`MIN(id)`), or to a placeholder `legacy-owner@example.invalid`
+  user when no user exists yet.
+- `001_init.sql` creates the current schema for fresh databases.
+
 ## Quick Start
 
 Use the `migrate.sh` helper script to run migrations:
