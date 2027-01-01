@@ -229,35 +229,6 @@
                     />
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                    <div>
-                        <label
-                            for="start_date"
-                            class="block text-gray-700 font-medium mb-2"
-                            >Started Reading</label
-                        >
-                        <input
-                            type="date"
-                            id="start_date"
-                            v-model="book.start_date"
-                            class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-primary"
-                        />
-                    </div>
-                    <div>
-                        <label
-                            for="end_date"
-                            class="block text-gray-700 font-medium mb-2"
-                            >Finished Reading</label
-                        >
-                        <input
-                            type="date"
-                            id="end_date"
-                            v-model="book.end_date"
-                            class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-primary"
-                        />
-                    </div>
-                </div>
-
                 <div class="flex gap-4">
                     <button
                         type="submit"
@@ -318,8 +289,6 @@ const book = reactive({
     cover_url: "",
     genres: [],
     source: "manual",
-    start_date: "",
-    end_date: "",
 });
 
 const submitting = ref(false);
@@ -340,8 +309,6 @@ onMounted(async () => {
             book.cover_url = bookData.cover_url || "";
             book.genres = bookData.genres || [];
             book.source = bookData.source || "manual";
-            book.start_date = bookData.start_date || "";
-            book.end_date = bookData.end_date || "";
 
             // Update genres input field
             genresInput.value = book.genres.join(", ");

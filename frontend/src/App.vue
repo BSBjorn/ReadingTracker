@@ -39,6 +39,15 @@
                         />
                         <span class="hidden lg:block">Add Book</span>
                     </RouterLink>
+                    <button
+                        v-if="auth.isAuthenticated"
+                        @click="handleLogout"
+                        class="px-6 py-2 rounded hover:text-indigo-500 transition flex items-center"
+                        title="Log out"
+                    >
+                        <LogOut :size="18" class="inline lg:mr-2 color-inherit" />
+                        <span class="hidden lg:block">Log Out</span>
+                    </button>
                 </div>
             </nav>
         </header>
@@ -49,6 +58,20 @@
 </template>
 
 <script setup>
-import { LayoutDashboard, LibraryBig, BookSearch } from "lucide-vue-next";
-// No logic needed for App.vue
+import {
+    LayoutDashboard,
+    LibraryBig,
+    BookSearch,
+    LogOut,
+} from "lucide-vue-next";
+import { useRouter } from "vue-router";
+import { useAuthStore } from "./stores/auth";
+
+const router = useRouter();
+const auth = useAuthStore();
+
+const handleLogout = () => {
+    auth.logout();
+    router.push("/login");
+};
 </script>
