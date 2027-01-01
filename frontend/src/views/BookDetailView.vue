@@ -207,14 +207,17 @@
 
                         <div class="flex gap-2">
                             <button
-                                v-if="session.status === 'reading'"
+                                v-if="
+                                    session.status === 'abandoned' &&
+                                    !activeSession
+                                "
                                 @click="resumeSession(session)"
                                 class="text-sm bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded transition-colors"
                             >
                                 Resume
                             </button>
                             <button
-                                v-if="session.status !== 'finished'"
+                                v-if="session.status === 'reading'"
                                 @click="abandonSession(session)"
                                 class="text-sm bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded transition-colors"
                             >

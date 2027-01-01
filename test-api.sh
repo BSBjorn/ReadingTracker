@@ -102,6 +102,11 @@ expect_status 200 "Finish session"
 FINISH_DATE=$(echo "$BODY" | jq -r '.finish_date')
 [ -n "$FINISH_DATE" ] && [ "$FINISH_DATE" != "null" ] || fail "finish_date not set on finished session"
 
+# --- Finished session's current_page equals book pages (300) ---
+FINISH_PAGE=$(echo "$BODY" | jq -r '.current_page')
+[ "$FINISH_PAGE" = "300" ] || fail "Expected current_page 300 on finished session, got $FINISH_PAGE"
+pass "Finished session current_page = 300"
+
 # --- Start a re-read session (201) and GET /books/:id shows 2 sessions ---
 http POST "$API_URL/sessions" "{\"book_id\":$BOOK_ID}" "$TOKEN_A"
 expect_status 201 "Start re-read session"

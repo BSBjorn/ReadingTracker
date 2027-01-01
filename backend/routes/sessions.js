@@ -144,6 +144,17 @@ router.put('/:id', async (req, res) => {
       finalFinishDate = new Date().toISOString().split('T')[0];
     }
 
+    // Finishing a book means reaching its end: when transitioning into
+    // 'finished', set current_page to the book's page count if known,
+    // overriding any lower value sent.
+    let finalCurrentPage = current_page !== undefined ? current_page : session.current_page;
+    if (status === 'finished' && session.status !== 'finished') {
+      const book = await getOwnedBook(session.book_id, req.user.id);
+      if (book && book.pages) {
+        finalCurrentPage = book.pages;
+      }
+    }
+
     const result = await pool.query(
       `UPDATE reading_sessions
        SET start_date = $1, finish_date = $2, status = $3, current_page = $4
@@ -153,7 +164,7 @@ router.put('/:id', async (req, res) => {
         start_date !== undefined ? start_date : session.start_date,
         finalFinishDate,
         status || session.status,
-        current_page !== undefined ? current_page : session.current_page,
+        finalCurrentPage,
         id,
         req.user.id,
       ]

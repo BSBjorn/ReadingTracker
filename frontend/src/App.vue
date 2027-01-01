@@ -7,38 +7,42 @@
                 <div
                     class="flex md:flex-col justify-around gap-4 md:gap-16 w-full"
                 >
-                    <RouterLink
-                        to="/"
-                        class="px-6 py-2 rounded hover:text-indigo-500 transition flex items-center"
-                        active-class="text-indigo-400 bg-white shadow-glow"
-                    >
-                        <LayoutDashboard
-                            :size="18"
-                            class="inline lg:mr-2 color-inherit"
-                        /><span class="hidden lg:block">Dashboard</span>
-                    </RouterLink>
-                    <RouterLink
-                        to="/books"
-                        class="px-6 py-2 rounded hover:text-indigo-500 transition flex items-center"
-                        active-class="text-indigo-400 bg-white shadow-glow"
-                    >
-                        <LibraryBig
-                            :size="18"
-                            class="inline lg:mr-2 color-inherit"
-                        />
-                        <span class="hidden lg:block">My Books</span>
-                    </RouterLink>
-                    <RouterLink
-                        to="/add-book"
-                        class="px-6 py-2 rounded hover:text-indigo-500 transition flex items-center"
-                        active-class="text-indigo-400 bg-white shadow-glow"
-                    >
-                        <BookSearch
-                            :size="18"
-                            class="inline lg:mr-2 color-inherit"
-                        />
-                        <span class="hidden lg:block">Add Book</span>
-                    </RouterLink>
+                    <template v-if="auth.isAuthenticated">
+                        <RouterLink
+                            to="/"
+                            class="px-6 py-2 rounded hover:text-indigo-500 transition flex items-center"
+                            active-class="text-indigo-400 bg-white shadow-glow"
+                        >
+                            <LayoutDashboard
+                                :size="18"
+                                class="inline lg:mr-2 color-inherit"
+                            /><span class="hidden lg:block"
+                                >Dashboard</span
+                            >
+                        </RouterLink>
+                        <RouterLink
+                            to="/books"
+                            class="px-6 py-2 rounded hover:text-indigo-500 transition flex items-center"
+                            active-class="text-indigo-400 bg-white shadow-glow"
+                        >
+                            <LibraryBig
+                                :size="18"
+                                class="inline lg:mr-2 color-inherit"
+                            />
+                            <span class="hidden lg:block">My Books</span>
+                        </RouterLink>
+                        <RouterLink
+                            to="/add-book"
+                            class="px-6 py-2 rounded hover:text-indigo-500 transition flex items-center"
+                            active-class="text-indigo-400 bg-white shadow-glow"
+                        >
+                            <BookSearch
+                                :size="18"
+                                class="inline lg:mr-2 color-inherit"
+                            />
+                            <span class="hidden lg:block">Add Book</span>
+                        </RouterLink>
+                    </template>
                     <button
                         v-if="auth.isAuthenticated"
                         @click="handleLogout"
