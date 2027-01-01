@@ -50,13 +50,21 @@
             </div>
 
             <!-- Additional Stats -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
                 <div class="card">
                     <h3 class="text-gray-600 text-sm mb-2">
                         Finished This Year
                     </h3>
                     <p class="text-3xl number text-gray-800">
                         {{ stats.finishedThisYear }}
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 class="text-gray-600 text-sm mb-2">
+                        Pages In Progress
+                    </h3>
+                    <p class="text-3xl number text-purple-600">
+                        {{ (stats.pagesInProgress || 0).toLocaleString() }}
                     </p>
                 </div>
                 <div class="card">
@@ -155,6 +163,7 @@ const stats = ref({
     finishedThisMonth: 0,
     finishedThisYear: 0,
     pagesRead: 0,
+    pagesInProgress: 0,
     avgReadingDays: 0,
     topGenres: [],
 });

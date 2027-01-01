@@ -8,7 +8,11 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 // Middleware
-app.use(cors({ origin: process.env.CORS_ORIGIN || "*" }));
+const corsOrigins = (process.env.CORS_ORIGIN || "*")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+app.use(cors({ origin: corsOrigins.length === 1 ? corsOrigins[0] : corsOrigins }));
 app.use(express.json());
 
 // Test route
@@ -27,14 +31,16 @@ app.get("/api/db-health", async (req, res) => {
 });
 
 // Import routes
+const authRoutes = require("./routes/auth");
 const booksRoutes = require("./routes/books");
+const sessionsRoutes = require("./routes/sessions");
 const statsRoutes = require("./routes/stats");
-// const readingRoutes = require('./routes/reading');
 
 // Use routes
+app.use("/api/auth", authRoutes);
 app.use("/api/books", booksRoutes);
+app.use("/api/sessions", sessionsRoutes);
 app.use("/api/stats", statsRoutes);
-// app.use('/api/reading', readingRoutes);
 
 // Run migrations before starting server
 runMigrations()

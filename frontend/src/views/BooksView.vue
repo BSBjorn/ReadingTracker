@@ -46,25 +46,28 @@
                 :key="book.id"
                 class="card !p-0 overflow-hidden transition-all hover:-translate-y-1 hover:shadow-xl"
             >
-                <img
-                    v-if="book.cover_url"
-                    :src="book.cover_url"
-                    :alt="book.title"
-                    class="w-full h-80 object-cover"
-                />
-                <div
-                    v-else
-                    class="w-full h-80 flex items-center justify-center text-8xl bg-gradient-to-br from-purple-500 to-purple-700"
-                >
-                    📚
-                </div>
+                <router-link :to="`/books/${book.id}`" class="block">
+                    <img
+                        v-if="book.cover_url"
+                        :src="book.cover_url"
+                        :alt="book.title"
+                        class="w-full h-80 object-cover"
+                    />
+                    <div
+                        v-else
+                        class="w-full h-80 flex items-center justify-center text-8xl bg-gradient-to-br from-purple-500 to-purple-700"
+                    >
+                        📚
+                    </div>
+                </router-link>
 
                 <div class="p-4">
-                    <h3
-                        class="text-gray-800 font-semibold text-lg mb-2 line-clamp-2 min-h-[3.5rem]"
+                    <router-link
+                        :to="`/books/${book.id}`"
+                        class="block text-gray-800 font-semibold text-lg mb-2 line-clamp-2 min-h-[3.5rem] hover:text-primary transition-colors"
                     >
                         {{ book.title }}
-                    </h3>
+                    </router-link>
                     <p class="text-gray-600 text-sm mb-1">
                         {{ book.author || "Unknown Author" }}
                     </p>
@@ -87,29 +90,20 @@
                         </span>
                     </div>
 
-                    <!-- Reading Dates -->
-                    <div
-                        v-if="book.start_date || book.end_date"
-                        class="text-xs text-gray-500 mb-2 space-y-1"
-                    >
-                        <div
-                            v-if="book.start_date"
-                            class="flex items-center gap-1"
+                    <!-- Reading status -->
+                    <div class="text-xs text-gray-500 mb-2 space-y-1">
+                        <span
+                            v-if="book.active_status === 'reading'"
+                            class="inline-block bg-purple-100 text-purple-700 px-2 py-1 rounded-full"
                         >
-                            <span
-                                >📅 Started:
-                                {{ formatDate(book.start_date) }}</span
-                            >
-                        </div>
-                        <div
-                            v-if="book.end_date"
-                            class="flex items-center gap-1"
+                            📖 Reading
+                        </span>
+                        <span
+                            v-if="parseInt(book.session_count) > 1"
+                            class="inline-block bg-blue-50 text-blue-600 px-2 py-1 rounded-full"
                         >
-                            <span
-                                >✅ Finished:
-                                {{ formatDate(book.end_date) }}</span
-                            >
-                        </div>
+                            🔁 {{ book.session_count }} sessions
+                        </span>
                     </div>
 
                     <div
@@ -185,16 +179,6 @@ const getSourceLabel = (source) => {
         open_library: "📖 Open Library",
     };
     return labels[source] || source;
-};
-
-const formatDate = (dateString) => {
-    if (!dateString) return "";
-    const date = new Date(dateString);
-    return date.toLocaleDateString("nb-NO", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-    });
 };
 
 onMounted(() => {
