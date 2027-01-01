@@ -13,7 +13,7 @@ Based on an analysis of the current codebase, documentation, and architecture, t
 **Goal:** Transition all reading activity tracking from the `books` table to the `reading_sessions` table. This will allow for a more robust history of reading, including multiple sessions per book, and resolve the current schema ambiguity.
 
 **Implementation:**
-- Database: `books.start_date`/`end_date` columns removed (migration `20261203_remove_legacy_book_dates.sql`); `reading_sessions` table now holds all reading activity with `book_id`, `user_id`, `start_date`, `finish_date`, `status`.
+- Database: `books.start_date`/`end_date` columns removed (migration `backend/migrations/000_legacy_upgrade.sql`, which also backfills legacy dates into sessions and runs automatically on backend start); `reading_sessions` table now holds all reading activity with `book_id`, `user_id`, `start_date`, `finish_date`, `status`.
 - Backend: New `routes/sessions.js` with full CRUD + progress endpoints; `routes/books.js` no longer references date columns; `routes/stats.js` queries `reading_sessions` instead of `books` dates.
 - Frontend: New `BookDetailView.vue` with session history, start/resume/finish/abandon actions; `AddBookView.vue` and `BooksView.vue` no longer show/edit book-level dates.
 - Constraint: Only one active (`status='reading'`) session per book enforced by unique partial index `uq_book_active_session`.
@@ -28,6 +28,7 @@ Based on an analysis of the current codebase, documentation, and architecture, t
 - Backend: `middleware/auth.js` (JWT verify + generate, 7-day expiry); `routes/auth.js` (register, login, me) with bcrypt password hashing; all book/session/stats routes require `Authorization: Bearer <token>` and filter by `req.user.id`.
 - Frontend: `stores/auth.js` (Pinia store with token in localStorage); `LoginView.vue`/`RegisterView.vue`; axios interceptors attach token and redirect to `/login` on 401; router guards (`requiresAuth`/`guestOnly`); logout in nav.
 - Verified: users cannot read or modify other users' books/sessions (404 on cross-user access).
+- Hardening: backend refuses to start in production without a real `JWT_SECRET`; legacy single-user DBs are upgraded automatically (rows assigned to the lowest-id user, or a placeholder `legacy-owner@example.invalid`); `./test-api.sh` is an authenticated end-to-end smoke test (20 checks).
 
 ## 3. Enhanced Progress Tracking (Granular Reading)
 **Status:** ✅ Complete
